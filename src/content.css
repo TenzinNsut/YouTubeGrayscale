@@ -1,0 +1,195 @@
+/* YouTube Grayscale — Declarative MV3 Stylesheet
+ * Driven strictly by root attributes on <html>:
+ *   data-ytgs-enabled="true|false"
+ *   data-ytgs-thumbnails="true|false"
+ *   data-ytgs-hover-reveal="true|false"
+ *   data-ytgs-videos="true|false"
+ *   data-ytgs-shorts="true|false"
+ *   --ytgs-intensity: 0%..100%
+ *
+ * Target lists are wrapped in :where(...) so target specificity is (0, 0, 0).
+ * Precedence is then controlled strictly by the html[data-ytgs-*] state flags:
+ *   - Base rules:       (0, 2, 1)
+ *   - Override rules:   (0, 3, 1)  (Shorts=OFF guard, Hover-to-reveal)
+ */
+
+/* -------------------------------------------------------------------------
+ * 1. Thumbnails (standard videos, playlists, hover previews, end-screens,
+ *    chapters, notifications, scrub preview tooltip, watch-page poster)
+ * ------------------------------------------------------------------------- */
+html[data-ytgs-enabled="true"][data-ytgs-thumbnails="true"]
+  :where(
+    ytd-thumbnail img,
+    ytd-playlist-thumbnail img,
+    yt-thumbnail-view-model img,
+    yt-collection-thumbnail-view-model img,
+    ytd-moving-thumbnail-renderer img,
+    ytd-thumbnail-overlay-still-image-renderer img,
+    ytd-video-preview video,
+    ytd-video-preview img,
+    #video-preview video,
+    #video-preview img,
+    ytd-thumbnail #mouseover-overlay video,
+    yt-thumbnail-view-model video,
+    ytd-macro-markers-list-item-renderer img,
+    ytd-notification-renderer .thumbnail-container img,
+    #movie_player:not(#shorts-player) .ytp-cued-thumbnail-overlay-image,
+    .ytp-ce-covering-image,
+    .ytp-videowall-still-image,
+    .ytp-autonav-endscreen-upnext-thumbnail,
+    .ytp-tooltip-bg
+  ) {
+  filter: grayscale(var(--ytgs-intensity, 100%));
+}
+
+/* Keep Shorts thumbnails independent when Thumbnails=ON and Shorts=OFF */
+html[data-ytgs-enabled="true"][data-ytgs-thumbnails="true"][data-ytgs-shorts="false"]
+  :where(
+    ytd-reel-item-renderer img,
+    ytd-reel-shelf-renderer img,
+    ytd-rich-shelf-renderer[is-shorts] img,
+    ytm-shorts-lockup-view-model img,
+    ytm-shorts-lockup-view-model-v2 img,
+    yt-shorts-lockup-view-model img,
+    ytd-rich-item-renderer:has(a[href^="/shorts/"]) :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-video-renderer:has(a[href^="/shorts/"]) :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-thumbnail:has(a[href^="/shorts/"]) img,
+    yt-thumbnail-view-model:has(a[href^="/shorts/"]) img,
+    ytd-shorts img
+  ) {
+  filter: none;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Video Player (main watch player, theater/fullscreen, miniplayer,
+ *    and Ambient Mode glow — excludes Shorts player & hover previews)
+ * ------------------------------------------------------------------------- */
+html[data-ytgs-enabled="true"][data-ytgs-videos="true"]
+  :where(
+    #movie_player:not(#shorts-player) .html5-main-video,
+    ytd-watch-flexy .html5-main-video,
+    ytd-miniplayer .html5-main-video,
+    ytd-player:not(#shorts-player) .html5-main-video
+  ):not(:where(ytd-shorts *, ytd-reel-video-renderer *, ytd-video-preview *, #video-preview *)) {
+  filter: grayscale(var(--ytgs-intensity, 100%));
+}
+
+html[data-ytgs-enabled="true"][data-ytgs-videos="true"]
+  :where(
+    #cinematics canvas,
+    #cinematics-container canvas,
+    ytd-watch-flexy #cinematics
+  ) {
+  filter: grayscale(var(--ytgs-intensity, 100%));
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Shorts (shelf cards, feed thumbnails, and /shorts/* vertical player)
+ * ------------------------------------------------------------------------- */
+html[data-ytgs-enabled="true"][data-ytgs-shorts="true"]
+  :where(
+    ytd-reel-item-renderer #thumbnail img,
+    ytd-reel-item-renderer ytd-thumbnail img,
+    ytm-shorts-lockup-view-model a[href^="/shorts/"] img,
+    ytm-shorts-lockup-view-model-v2 a[href^="/shorts/"] img,
+    yt-shorts-lockup-view-model a[href^="/shorts/"] img,
+    ytd-rich-shelf-renderer[is-shorts] :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-reel-shelf-renderer :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-rich-item-renderer:has(a[href^="/shorts/"]) :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-video-renderer:has(a[href^="/shorts/"]) :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-thumbnail:has(a[href^="/shorts/"]) img,
+    yt-thumbnail-view-model:has(a[href^="/shorts/"]) img,
+    grid-shelf-view-model:has(a[href^="/shorts/"]) a[href^="/shorts/"] img,
+    ytd-shorts .html5-main-video,
+    #shorts-player .html5-main-video,
+    ytd-reel-video-renderer .html5-main-video,
+    ytd-reel-video-renderer .player-container video,
+    ytd-shorts .ytp-cued-thumbnail-overlay-image
+  ) {
+  filter: grayscale(var(--ytgs-intensity, 100%));
+}
+
+/* -------------------------------------------------------------------------
+ * 4. Hover to Reveal Color (smooth transition on thumbnail & Shorts cards;
+ *    never un-grayscales the main watch player or Shorts vertical player)
+ * ------------------------------------------------------------------------- */
+html[data-ytgs-enabled="true"][data-ytgs-hover-reveal="true"][data-ytgs-thumbnails="true"]
+  :where(
+    ytd-thumbnail img,
+    ytd-playlist-thumbnail img,
+    yt-thumbnail-view-model img,
+    yt-collection-thumbnail-view-model img,
+    ytd-moving-thumbnail-renderer img,
+    ytd-thumbnail-overlay-still-image-renderer img,
+    ytd-video-preview video,
+    ytd-video-preview img,
+    #video-preview video,
+    #video-preview img,
+    ytd-thumbnail #mouseover-overlay video,
+    yt-thumbnail-view-model video,
+    ytd-macro-markers-list-item-renderer img,
+    ytd-notification-renderer .thumbnail-container img,
+    .ytp-ce-covering-image,
+    .ytp-videowall-still-image,
+    .ytp-autonav-endscreen-upnext-thumbnail
+  ) {
+  transition: filter 180ms ease;
+}
+
+html[data-ytgs-enabled="true"][data-ytgs-hover-reveal="true"][data-ytgs-thumbnails="true"]
+  :where(
+    ytd-thumbnail:hover img,
+    ytd-thumbnail:hover #mouseover-overlay video,
+    ytd-playlist-thumbnail:hover img,
+    yt-thumbnail-view-model:hover img,
+    yt-thumbnail-view-model:hover video,
+    yt-collection-thumbnail-view-model:hover img,
+    ytd-rich-item-renderer:hover :is(ytd-thumbnail, yt-thumbnail-view-model, ytd-playlist-thumbnail, yt-collection-thumbnail-view-model) :is(img, video),
+    ytd-video-renderer:hover :is(ytd-thumbnail, yt-thumbnail-view-model) :is(img, video),
+    ytd-compact-video-renderer:hover :is(ytd-thumbnail, yt-thumbnail-view-model) :is(img, video),
+    ytd-grid-video-renderer:hover :is(ytd-thumbnail, yt-thumbnail-view-model) :is(img, video),
+    ytd-playlist-panel-video-renderer:hover ytd-thumbnail img,
+    yt-lockup-view-model:hover :is(yt-thumbnail-view-model, yt-collection-thumbnail-view-model) :is(img, video),
+    ytd-video-preview:hover :is(video, img),
+    #video-preview:hover :is(video, img),
+    .ytp-ce-element:hover .ytp-ce-covering-image,
+    .ytp-videowall-still:hover .ytp-videowall-still-image,
+    .ytp-autonav-endscreen-upnext-button:hover .ytp-autonav-endscreen-upnext-thumbnail,
+    ytd-macro-markers-list-item-renderer:hover img,
+    ytd-notification-renderer:hover .thumbnail-container img
+  ) {
+  filter: grayscale(0%);
+}
+
+html[data-ytgs-enabled="true"][data-ytgs-hover-reveal="true"][data-ytgs-shorts="true"]
+  :where(
+    ytd-reel-item-renderer #thumbnail img,
+    ytd-reel-item-renderer ytd-thumbnail img,
+    ytm-shorts-lockup-view-model a[href^="/shorts/"] img,
+    ytm-shorts-lockup-view-model-v2 a[href^="/shorts/"] img,
+    yt-shorts-lockup-view-model a[href^="/shorts/"] img,
+    ytd-rich-shelf-renderer[is-shorts] :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-reel-shelf-renderer :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-rich-item-renderer:has(a[href^="/shorts/"]) :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-video-renderer:has(a[href^="/shorts/"]) :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-thumbnail:has(a[href^="/shorts/"]) img,
+    yt-thumbnail-view-model:has(a[href^="/shorts/"]) img,
+    grid-shelf-view-model:has(a[href^="/shorts/"]) a[href^="/shorts/"] img
+  ) {
+  transition: filter 180ms ease;
+}
+
+html[data-ytgs-enabled="true"][data-ytgs-hover-reveal="true"][data-ytgs-shorts="true"]
+  :where(
+    ytd-reel-item-renderer:hover #thumbnail img,
+    ytd-reel-item-renderer:hover ytd-thumbnail img,
+    ytm-shorts-lockup-view-model:hover a[href^="/shorts/"] img,
+    ytm-shorts-lockup-view-model-v2:hover a[href^="/shorts/"] img,
+    yt-shorts-lockup-view-model:hover a[href^="/shorts/"] img,
+    ytd-rich-item-renderer:has(a[href^="/shorts/"]):hover :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-video-renderer:has(a[href^="/shorts/"]):hover :is(ytd-thumbnail, yt-thumbnail-view-model) img,
+    ytd-thumbnail:has(a[href^="/shorts/"]):hover img,
+    yt-thumbnail-view-model:has(a[href^="/shorts/"]):hover img
+  ) {
+  filter: grayscale(0%);
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube Grayscale</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="header">
+        <div class="brand">
+          <img class="brand-icon" src="../icons/icon48.png" alt="" width="24" height="24" />
+          <div class="brand-text">
+            <h1 class="title">YT Grayscale</h1>
+            <p class="subtitle" id="headerState">Active</p>
+          </div>
+        </div>
+        <label class="switch switch-master" for="toggle-enabled" title="Turn extension on or off">
+          <input
+            type="checkbox"
+            id="toggle-enabled"
+            role="switch"
+            aria-label="Enable YouTube Grayscale"
+            aria-controls="nested-controls"
+            aria-expanded="true"
+          />
+          <span class="slider" aria-hidden="true"></span>
+        </label>
+      </header>
+
+      <fieldset class="nested-group" id="nested-controls">
+        <section class="tree-section" aria-labelledby="targets-label">
+          <h2 class="section-label" id="targets-label">Targets</h2>
+
+          <div class="tree-list">
+            <div class="tree-row">
+              <div class="row-copy">
+                <label class="row-title" for="toggle-thumbnails">Thumbnails</label>
+                <span class="row-desc">Feeds, sidebar, previews &amp; end-screens</span>
+              </div>
+              <label class="switch" for="toggle-thumbnails">
+                <input type="checkbox" id="toggle-thumbnails" role="switch" aria-controls="row-hover-reveal" />
+                <span class="slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="sub-tree">
+              <div class="tree-row sub-row" id="row-hover-reveal">
+                <div class="row-copy">
+                  <label class="row-title" for="toggle-hover-reveal">Hover to reveal color</label>
+                  <span class="row-desc">Restores color on thumbnail &amp; Shorts hover</span>
+                </div>
+                <label class="switch switch-sm" for="toggle-hover-reveal">
+                  <input type="checkbox" id="toggle-hover-reveal" role="switch" />
+                  <span class="slider" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="tree-row">
+              <div class="row-copy">
+                <label class="row-title" for="toggle-videos">Video Player</label>
+                <span class="row-desc">Watch player, miniplayer &amp; ambient glow</span>
+              </div>
+              <label class="switch" for="toggle-videos">
+                <input type="checkbox" id="toggle-videos" role="switch" />
+                <span class="slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="tree-row">
+              <div class="row-copy">
+                <label class="row-title" for="toggle-shorts">Shorts</label>
+                <span class="row-desc">Shorts cards, shelves &amp; vertical player</span>
+              </div>
+              <label class="switch" for="toggle-shorts">
+                <input type="checkbox" id="toggle-shorts" role="switch" />
+                <span class="slider" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="tree-section intensity-section" id="intensity-section" aria-labelledby="intensity-label">
+          <div class="intensity-header">
+            <label class="section-label" id="intensity-label" for="range-intensity">Intensity</label>
+            <output class="intensity-value" id="intensity-value" for="range-intensity">100%</output>
+          </div>
+          <div class="range-wrap">
+            <input
+              type="range"
+              id="range-intensity"
+              min="0"
+              max="100"
+              step="1"
+              value="100"
+              aria-label="Grayscale intensity percentage"
+            />
+          </div>
+          <div class="range-ticks" aria-hidden="true">
+            <span>Color</span>
+            <span>50%</span>
+            <span>Mono</span>
+          </div>
+        </section>
+      </fieldset>
+
+      <footer class="footer">
+        <span class="status-text" id="status-text" aria-live="polite">Thumbnails, Shorts · 100%</span>
+        <button type="button" class="reset-btn" id="btn-reset">Reset</button>
+      </footer>
+    </main>
+
+    <script src="../src/settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
